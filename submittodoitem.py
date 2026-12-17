@@ -18,9 +18,10 @@ app = Flask(__name__)
 
 
 
-@app.route('/') # route for home page
+@app.route('/')
 def home():
-    return render_template('todopage.html')  #used to find the html file,read it and sends back to the browser
+    n = request.args.get('n', default=0, type=int)
+    return render_template('todopage.html', n=n) #used to find the html file,read it and sends back to the browser
 
 @app.route('/submit' , methods=['POST']) #passes data from frontend to backend
 def submit():
