@@ -25,10 +25,13 @@ def home():
 @app.route('/submit' , methods=['POST']) #passes data from frontend to backend
 def submit():
    
+    items = request.form.getlist('Itemlist')              # all item names
+    requirements = request.form.getlist('Itemrequirement')  # all requirements
 
-    #instead we will create a dictonary
-    form_data=dict(request.form) #as it returns string only, thats why used dict
-    collection.insert_one(form_data) #it tells to put one new item in the collection->db
+    for i in range(len(items)):
+        data = {'Itemlist': items[i], 'Itemrequirement': requirements[i]}
+        collection.insert_one(data)
+
     return 'DATA SUBMITTED SUCCESSFULLY'
 
 

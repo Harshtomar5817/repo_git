@@ -10,12 +10,14 @@
     </p>
         <div class='center'>
         <form action="/submit" method="post">
-            <label for="name">Itemlist</label>
-            <input type="text" name="Itemlist"  id="Itemlist" placeholder="Enter Your Item Name">
-            <br>
-            <label for="Itemrequirement">Item Requirement</label>
-            <input type="Itemrequirement" id="Itemrequirement" name="Itemrequirement" placeholder="Enter Item requirement">
-            <br>
+            {% for i in range(n) %}
+                <label for="name">Itemlist</label>
+                <input type="text" name="Itemlist"  id="Itemlist" placeholder="Enter Your Item Name">
+                <br>
+                <label for="Itemrequirement">Item Requirement</label>
+                <input type="text" id="Itemrequirement" name="Itemrequirement" placeholder="Enter Item requirement">
+                <br>
+            {% endfor %}
             <input type="submit" value="Submit">
         </form>
     </div>
