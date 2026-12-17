@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoPage</title>
+    <style>
+        body {
+            background-color: antiquewhite;
+        }
+        p {
+            text-align: center;
+            font-size: 30px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: black;
+        }
+        .center {
+            margin: auto;
+            width: 50%;
+            border: 3px solid blueviolet;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <p>To do list</p>
+
+    <div class="center">
+
+        <!-- Step 1: ask how many items -->
+        <form action="/" method="get">
+            <label for="n">How many items?</label>
+            <input type="number" id="n" name="n" min="1" placeholder="Enter a number">
+            <button type="submit">Create fields</button>
+        </form>
+
+        <!-- Step 2: show n pairs of boxes, then submit them all together -->
+        {% if n %}
+        <form action="/submit" method="post">
+            {% for i in range(n) %}
+                <p style="font-size: 18px;">Item {{ i + 1 }}</p>
+                <input type="text" name="Itemlist" placeholder="Enter Your Item Name" required>
+                <br>
+                <input type="text" name="Itemrequirement" placeholder="Enter Item requirement">
+                <br>
+                <input type="text" name="Itemid" placeholder="Enter Item ID" required>
+                <br>
+                <input type="text" name="Itemuuid" placeholder="Enter Item UUID" required>
+                <br>
+                <input type="text" name="Itemhash" placeholder="Enter Item Hash" required>
+            {% endfor %}
+            <br>
+            <input type="submit" value="Submit">
+        </form>
+        {% endif %}
+
+    </div>
+</body>
+</html>
